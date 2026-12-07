@@ -1390,11 +1390,11 @@ button:focus-visible {
       color: #ffffff;
       opacity: 1;
    }
-
-   /* Fix contrast for the Collaboration section label */
+   
+   /* WAVE contrast fix: Collaboration section label */
    .collaboration-heading .eyebrow.light-eyebrow {
-      color: #ffffff !important;
+      color: #24564d !important;
       opacity: 1 !important;
-      text-shadow: none;
+      text-shadow: none !important;
    }
 }
