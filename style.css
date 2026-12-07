@@ -1043,6 +1043,12 @@ button:focus-visible {
     line-height: 1.9;
 }
 
+/* Accessibility: Collaboration label contrast */
+.collaboration-section .collaboration-heading p.eyebrow.light-eyebrow {
+    color: #24564d;
+    opacity: 1;
+}
+
 
 /* 11. Contact section */
 
@@ -1154,6 +1160,13 @@ button:focus-visible {
 
 .footer-bottom a {
     color: #73d9c8;
+}
+
+/* Accessibility: footer logo text contrast */
+.footer-brand .brand-name strong,
+.footer-brand .brand-name small {
+    color: #ffffff;
+    opacity: 1;
 }
 
 
@@ -1378,23 +1391,4 @@ button:focus-visible {
         gap: 15px;
         flex-wrap: wrap;
     }
-   
-   /* Improve contrast of light section labels */
-   .light-eyebrow {
-      color: #ffffff;
-   }
-
-   /* Improve footer logo text contrast */
-   .footer-brand .brand-name strong,
-   .footer-brand .brand-name small {
-      color: #ffffff;
-      opacity: 1;
-   }
-   
-   /* WAVE contrast fix: Collaboration section label */
-   .collaboration-heading .eyebrow.light-eyebrow {
-      color: #24564d !important;
-      opacity: 1 !important;
-      text-shadow: none !important;
-   }
 }
