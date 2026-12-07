@@ -1383,4 +1383,11 @@ button:focus-visible {
    .light-eyebrow {
       color: #ffffff;
    }
+
+   /* Improve footer logo text contrast */
+   .footer-brand .brand-name strong,
+   .footer-brand .brand-name small {
+      color: #ffffff;
+      opacity: 1;
+   }
 }
