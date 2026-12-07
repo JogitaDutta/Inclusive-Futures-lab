@@ -1,4 +1,3 @@
-
 /* =========================================
    INCLUSIVE FUTURES LAB
    JavaScript interactions
@@ -8,51 +7,79 @@
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
-menuToggle.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("active");
+if (menuToggle && navLinks) {
 
-    menuToggle.classList.toggle("active", isOpen);
+    // Open and close the navigation menu
+    menuToggle.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("active");
 
-    menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.classList.toggle("active", isOpen);
 
-    menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation menu" : "Open navigation menu"
-    );
-});
+        menuToggle.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
 
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen
+                ? "Close navigation menu"
+                : "Open navigation menu"
+        );
+    });
 
-// Close the mobile menu after selecting a navigation link
-const navigationLinks = document.querySelectorAll(".nav-links a");
-
-navigationLinks.forEach((link) => {
-    link.addEventListener("click", () => {
+    // Close the menu
+    function closeMenu(returnFocus = false) {
         navLinks.classList.remove("active");
         menuToggle.classList.remove("active");
 
         menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
-    });
-});
 
+        menuToggle.setAttribute(
+            "aria-label",
+            "Open navigation menu"
+        );
+
+        if (returnFocus) {
+            menuToggle.focus();
+        }
+    }
+
+    // Close the menu after selecting a navigation link
+    const navigationLinks = navLinks.querySelectorAll("a");
+
+    navigationLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+            closeMenu(false);
+        });
+    });
+
+    // Close the menu with the Escape key
+    document.addEventListener("keydown", (event) => {
+        if (
+            event.key === "Escape" &&
+            navLinks.classList.contains("active")
+        ) {
+            closeMenu(true);
+        }
+    });
+
+    // Close the menu when clicking outside navigation
+    document.addEventListener("click", (event) => {
+        const clickedInsideNavigation =
+            navLinks.contains(event.target) ||
+            menuToggle.contains(event.target);
+
+        if (!clickedInsideNavigation) {
+            closeMenu(false);
+        }
+    });
+
+}
 
 // Automatically update the copyright year
 const currentYear = document.getElementById("currentYear");
 
-currentYear.textContent = new Date().getFullYear();
-
-
-// Close the menu if the user clicks outside the navigation
-document.addEventListener("click", (event) => {
-    const clickedInsideNavigation =
-        navLinks.contains(event.target) ||
-        menuToggle.contains(event.target);
-
-    if (!clickedInsideNavigation) {
-        navLinks.classList.remove("active");
-        menuToggle.classList.remove("active");
-
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
-    }
-});
+if (currentYear) {
+    currentYear.textContent = new Date().getFullYear();
+}
