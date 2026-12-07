@@ -1378,4 +1378,9 @@ button:focus-visible {
         gap: 15px;
         flex-wrap: wrap;
     }
+   
+   /* Improve contrast of light section labels */
+   .light-eyebrow {
+      color: #ffffff;
+   }
 }
