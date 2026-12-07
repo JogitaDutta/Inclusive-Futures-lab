@@ -1,5 +1,17 @@
 # Inclusive Futures Lab Website
 
+
+## Project Information
+
+- **Course:** CYBR 201
+- **Group:** CYBR201-GRP04
+- **Group Members:**
+  - Jogita Dutta
+  - Ayden Degrijze
+  - Bailey McGrady
+  - Julio Collado
+  - Austin Carr
+
 ## About the Project
 
 The Inclusive Futures Lab website is a web development project designed to introduce the lab, communicate its mission and work, and provide visitors with information about its research, initiatives, and opportunities for collaboration.
